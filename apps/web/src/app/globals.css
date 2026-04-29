@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Map everything to the dark theme to force an industrial look by default */
+    --background: 215 28% 12%; 
+    --foreground: 210 40% 98%;
+
+    --card: 215 25% 15%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 215 25% 15%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%; /* Industrial Blue */
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 215 25% 22%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 215 25% 22%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 215 25% 22%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 25% 22%;
+    --input: 215 25% 22%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Prevent text selection and pinch zoom on kiosk browsers */
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+  }
+}
+
+/* Utilities for Kiosk/Industrial UI */
+@layer utilities {
+  .btn-kiosk {
+    @apply min-h-[64px] min-w-[64px] flex flex-col items-center justify-center rounded-xl font-bold transition-all active:scale-95 shadow-md;
+  }
+  .btn-kiosk-primary {
+    @apply btn-kiosk bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_4px_14px_0_rgba(59,130,246,0.39)];
+  }
+  .btn-kiosk-secondary {
+    @apply btn-kiosk bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border;
+  }
+  .btn-kiosk-destructive {
+    @apply btn-kiosk bg-destructive text-destructive-foreground hover:bg-destructive/90;
+  }
+  .kiosk-card {
+    @apply bg-card text-card-foreground rounded-2xl border border-border/50 shadow-lg p-6;
+  }
+}
